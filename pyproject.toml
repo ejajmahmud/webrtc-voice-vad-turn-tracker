@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webrtc-voice-vad-turn-tracker"
+version = "0.1.0"
+description = "Tracks full-duplex realtime voice agent turn-taking (SPEECH_START, BARGE_IN, END_OF_TURN, ECHO_SUPPRESSED) with configurable VAD hangover ms, barge-in cancellation windows, and turn-ID monotonicity"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+webrtc-voice-vad-turn-tracker = "webrtc_voice_vad_turn_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["webrtc_voice_vad_turn_tracker*"]
